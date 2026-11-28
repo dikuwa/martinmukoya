@@ -532,6 +532,10 @@ option:checked {
   color: var(--primary);
 }
 
+.dark .public-mobile-nav-link[data-active="true"] {
+  color: var(--accent-light);
+}
+
 .public-mobile-nav-link[data-start="true"],
 .public-mobile-nav-link[data-start="true"]:hover,
 .public-mobile-nav-link[data-start="true"]:focus-visible {

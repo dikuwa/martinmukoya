@@ -89,19 +89,45 @@ for (const { host, slug } of sites) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(380);
 
       const navMetrics = await mobileNav.evaluate((element) => {
+        const parseColor = (value: string) => {
+          const match = value.match(/rgba?\(([^)]+)\)/);
+          if (!match) return null;
+          const channels = match[1].split(",").map(Number);
+          return { r: channels[0], g: channels[1], b: channels[2], a: channels[3] ?? 1 };
+        };
+        const luminance = (color: { r: number; g: number; b: number }) =>
+          [color.r, color.g, color.b].map((channel) => channel / 255).map((channel) =>
+            channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+          ).reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
         const style = getComputedStyle(element);
         const link = element.querySelector("a");
         const linkStyle = link ? getComputedStyle(link) : null;
+        const foreground = linkStyle && parseColor(linkStyle.color);
+        const background = linkStyle && parseColor(linkStyle.backgroundColor);
+        const surface = parseColor(style.backgroundColor);
+        const blendedBackground = background && surface
+          ? {
+              r: background.r * background.a + surface.r * (1 - background.a),
+              g: background.g * background.a + surface.g * (1 - background.a),
+              b: background.b * background.a + surface.b * (1 - background.a),
+            }
+          : null;
+        const contrastRatio = foreground && blendedBackground
+          ? (Math.max(luminance(foreground), luminance(blendedBackground)) + 0.05) /
+            (Math.min(luminance(foreground), luminance(blendedBackground)) + 0.05)
+          : 0;
         return {
           paddingTop: style.paddingTop,
           paddingBottom: style.paddingBottom,
           activeBackground: linkStyle?.backgroundColor,
           activeColor: linkStyle?.color,
+          contrastRatio,
         };
       });
       expect(navMetrics.paddingTop).toBe(navMetrics.paddingBottom);
       expect(navMetrics.activeBackground).not.toBe("rgba(0, 0, 0, 0)");
       expect(navMetrics.activeColor).not.toBe(navMetrics.activeBackground);
+      expect(navMetrics.contrastRatio).toBeGreaterThanOrEqual(3);
 
       const whatsapp = page.getByRole("link", { name: "Chat on WhatsApp" });
       await expect(whatsapp).toBeVisible();
