@@ -88,6 +88,21 @@ for (const { host, slug } of sites) {
       await expect(mobileNav.getByRole("link", { name: "Start" })).toContainText("Start");
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(380);
 
+      const navMetrics = await mobileNav.evaluate((element) => {
+        const style = getComputedStyle(element);
+        const link = element.querySelector("a");
+        const linkStyle = link ? getComputedStyle(link) : null;
+        return {
+          paddingTop: style.paddingTop,
+          paddingBottom: style.paddingBottom,
+          activeBackground: linkStyle?.backgroundColor,
+          activeColor: linkStyle?.color,
+        };
+      });
+      expect(navMetrics.paddingTop).toBe(navMetrics.paddingBottom);
+      expect(navMetrics.activeBackground).not.toBe("rgba(0, 0, 0, 0)");
+      expect(navMetrics.activeColor).not.toBe(navMetrics.activeBackground);
+
       const whatsapp = page.getByRole("link", { name: "Chat on WhatsApp" });
       await expect(whatsapp).toBeVisible();
       await expect(whatsapp.locator("svg")).toBeVisible();
@@ -105,8 +120,10 @@ for (const { host, slug } of sites) {
       const toggle = page.getByRole("button", { name: "Toggle theme" });
       await toggle.click();
       await expect(page.locator("html")).toHaveClass(/dark/);
+      await expect(toggle.locator(".theme-icon-sun")).toBeVisible();
       await toggle.click();
       await expect(page.locator("html")).toHaveClass(/light/);
+      await expect(toggle.locator(".theme-icon-moon")).toBeVisible();
     });
 
     test("project requires a timeline, sends a site-specific POST, and restarts at step one", async ({ page }) => {

@@ -4,22 +4,15 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 
 export function ThemeSwitcher() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  const isLight = mounted && theme !== "dark";
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  const isLight = theme !== "dark";
 
   return (
     <Button
       aria-label="Toggle theme"
-      aria-pressed={mounted && !isLight}
+      aria-pressed={!isLight}
       type="button"
       size="icon"
       variant="secondary"
