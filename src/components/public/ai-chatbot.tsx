@@ -889,7 +889,7 @@ export function AIChatbot({ siteSlug = "martin-mukoya" }: { siteSlug?: string })
   const isInBooking = bookingStep !== "NONE" && bookingStep !== "SUBMITTED";
 
   return (
-    <div className="fixed bottom-24 right-6 z-[60] flex flex-col items-end gap-3 lg:bottom-6">
+    <div className="fixed bottom-24 right-6 z-[70] flex flex-col items-end gap-3 lg:bottom-6">
       {open && (
         <div
           ref={panelRef}

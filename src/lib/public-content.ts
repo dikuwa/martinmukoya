@@ -43,6 +43,19 @@ export type PublicContent = {
   faqs: PublicFAQ[];
 };
 
+const PROJECT_IMAGE_FALLBACK = "/assets/hero-images/webp/hero-image.webp";
+const legacyProjectImagePaths: Record<string, string> = {
+  "/assets/backgrounds/webP/brand-04.webp": "/assets/backgrounds/webP/map-01.webp",
+  "/assets/backgrounds/webP/brand-05.webp": "/assets/backgrounds/webP/map-02.webp",
+  "/assets/backgrounds/webP/brand-06.webp": "/assets/backgrounds/webP/map-03.webp"
+};
+
+/** Resolve historical database paths without mutating stored project content. */
+export function resolveProjectImagePath(path: string | null | undefined): string {
+  if (!path) return PROJECT_IMAGE_FALLBACK;
+  return legacyProjectImagePaths[path] || path;
+}
+
 function contentParagraphs(content: string) {
   const paragraphs = content
     .split(/\n{2,}/)
@@ -104,11 +117,11 @@ export async function getPublicContent(site: PublicSiteConfig, siteId?: string |
       stackSummary: project.stackSummary || "",
       benefits: objectArray<ProjectListItem>(project.benefits),
       capabilities: objectArray<ProjectListItem>(project.capabilities),
-      coverImage: project.coverImage || "/assets/hero-images/webp/hero-image.webp",
+      coverImage: resolveProjectImagePath(project.coverImage),
       coverImageAlt: project.coverImageAlt || "",
-      coverThumbnails: objectArray<ProjectGalleryImage>(project.coverThumbnails),
-      gallery: project.gallery.length > 0 ? project.gallery : [project.coverImage || "/assets/hero-images/webp/hero-image.webp"],
-      galleryImages: objectArray<ProjectGalleryImage>(project.galleryImages),
+      coverThumbnails: objectArray<ProjectGalleryImage>(project.coverThumbnails).map((image) => ({ ...image, url: resolveProjectImagePath(image.url) })),
+      gallery: (project.gallery.length > 0 ? project.gallery : [project.coverImage]).map(resolveProjectImagePath),
+      galleryImages: objectArray<ProjectGalleryImage>(project.galleryImages).map((image) => ({ ...image, url: resolveProjectImagePath(image.url) })),
       techStack: project.techStack,
       services: project.services,
       liveUrl: project.liveUrl || "",

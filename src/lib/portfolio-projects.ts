@@ -212,9 +212,9 @@ export const portfolioProjects: PortfolioProject[] = [
       { title: "Business documents", description: "Quotations, invoices and receipts.", iconKey: "documents", sortOrder: 4 },
       { title: "Payments", description: "Payment and balance tracking.", iconKey: "payments", sortOrder: 5 }
     ],
-    coverImage: "/assets/backgrounds/webP/brand-04.webp",
+    coverImage: "/assets/backgrounds/webP/map-01.webp",
     coverImageAlt: "Swakop Wellness Centre booking platform case study",
-    gallery: ["/assets/backgrounds/webP/brand-04.webp", "/assets/site/02.JPG"],
+    gallery: ["/assets/backgrounds/webP/map-01.webp", "/assets/site/02.JPG"],
     techStack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Drizzle ORM", "Tailwind CSS", "Zod", "AI integration"],
     services: ["Booking Systems", "Web Applications", "AI Automation"],
     liveUrl: "https://swakopwellness.vercel.app",
@@ -249,9 +249,9 @@ export const portfolioProjects: PortfolioProject[] = [
       { title: "Appointment CTAs", description: "Clear paths to contact and booking.", iconKey: "enquiries", sortOrder: 2 },
       { title: "Local business UX", description: "Practice information and contact details positioned for local discovery.", iconKey: "industry", sortOrder: 3 }
     ],
-    coverImage: "/assets/backgrounds/webP/brand-05.webp",
+    coverImage: "/assets/backgrounds/webP/map-02.webp",
     coverImageAlt: "ProSmile Dental Practice website case study",
-    gallery: ["/assets/backgrounds/webP/brand-05.webp", "/assets/site/03.JPG"],
+    gallery: ["/assets/backgrounds/webP/map-02.webp", "/assets/site/03.JPG"],
     techStack: ["HTML", "CSS", "JavaScript", "Responsive Web Design"],
     services: ["Web Design", "Healthcare Websites", "Local SEO"],
     liveUrl: "https://prosmile-dental.vercel.app",
@@ -288,9 +288,9 @@ export const portfolioProjects: PortfolioProject[] = [
       { title: "Contact actions", description: "Direct contact and WhatsApp paths.", iconKey: "enquiries", sortOrder: 4 },
       { title: "Motion", description: "GSAP-enhanced interactions and brand presentation.", iconKey: "website", sortOrder: 5 }
     ],
-    coverImage: "/assets/backgrounds/webP/brand-06.webp",
+    coverImage: "/assets/backgrounds/webP/map-03.webp",
     coverImageAlt: "Ice and Spice Cafe Swakopmund website case study",
-    gallery: ["/assets/backgrounds/webP/brand-06.webp", "/assets/site/01.JPG"],
+    gallery: ["/assets/backgrounds/webP/map-03.webp", "/assets/site/01.JPG"],
     techStack: ["Vite", "HTML", "JavaScript", "Tailwind CSS", "GSAP", "Mapbox", "AI API"],
     services: ["Web Design", "AI Automation", "Local Business Websites"],
     liveUrl: "https://iceand-spice.vercel.app",
@@ -359,21 +359,21 @@ export const portfolioProofItems = [
     role: "Booking & Business Platform",
     company: "Wellness · Swakopmund",
     quote: "Brings service discovery, bookings, clients, follow-ups, business documents and day-to-day administration into one connected experience.",
-    image: "/assets/backgrounds/webP/brand-04.webp"
+    image: "/assets/backgrounds/webP/map-01.webp"
   },
   {
     clientName: "ProSmile Dental",
     role: "Practice Website",
     company: "Dental · Swakopmund",
     quote: "A trust-first local healthcare website focused on clear treatment discovery, accessible design and a direct path to appointment enquiries.",
-    image: "/assets/backgrounds/webP/brand-05.webp"
+    image: "/assets/backgrounds/webP/map-02.webp"
   },
   {
     clientName: "Ice & Spice Café",
     role: "Website & AI Assistant",
     company: "Hospitality · Swakopmund",
     quote: "Combines menu discovery, local business information and a controlled knowledge-based assistant for useful customer questions.",
-    image: "/assets/backgrounds/webP/brand-06.webp"
+    image: "/assets/backgrounds/webP/map-03.webp"
   },
   {
     clientName: "Desert Technology",

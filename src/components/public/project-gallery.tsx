@@ -27,7 +27,7 @@ export function ProjectGallery({ coverImage, coverAlt, coverThumbnails, gallery,
 
   if (thumbnails.length === 0) {
     return (
-      <div className="overflow-hidden rounded-[22px] border border-[color:var(--border-subtle)] bg-[color:var(--background-elevated)] shadow-[0_30px_90px_color-mix(in_oklch,var(--primary)_18%,transparent)]">
+      <div className="overflow-hidden rounded-[22px] border border-[color:var(--border-subtle)] bg-[color:var(--background-elevated)] shadow-[0_30px_90px_rgba(107,38,217,0.18)]">
         <div className="flex h-10 items-center gap-1.5 border-b border-[color:var(--border-subtle)] px-4" aria-hidden="true">
           <span className="size-2 rounded-full bg-[color:var(--accent)]" />
           <span className="size-2 rounded-full bg-[color:var(--primary)]/55" />
@@ -43,6 +43,7 @@ export function ProjectGallery({ coverImage, coverAlt, coverThumbnails, gallery,
             className="object-cover object-top"
             sizes="(max-width: 1024px) 100vw, 58vw"
             onLoad={() => setIsLoaded(true)}
+            onError={() => setIsLoaded(true)}
           />
         </div>
       </div>
@@ -50,7 +51,7 @@ export function ProjectGallery({ coverImage, coverAlt, coverThumbnails, gallery,
   }
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-[color:var(--border-subtle)] bg-[color:var(--background-elevated)] shadow-[0_30px_90px_color-mix(in_oklch,var(--primary)_18%,transparent)]">
+    <div className="overflow-hidden rounded-[22px] border border-[color:var(--border-subtle)] bg-[color:var(--background-elevated)] shadow-[0_30px_90px_rgba(107,38,217,0.18)]">
       <div className="flex h-10 items-center gap-1.5 border-b border-[color:var(--border-subtle)] px-4" aria-hidden="true">
         <span className="size-2 rounded-full bg-[color:var(--accent)]" />
         <span className="size-2 rounded-full bg-[color:var(--primary)]/55" />
@@ -66,6 +67,7 @@ export function ProjectGallery({ coverImage, coverAlt, coverThumbnails, gallery,
           className={cn("object-cover object-top transition-opacity duration-300", !isLoaded ? "opacity-0" : "opacity-100")}
           sizes="(max-width: 1024px) 100vw, 58vw"
           onLoad={() => setIsLoaded(true)}
+          onError={() => setIsLoaded(true)}
         />
       </div>
       <div className="overflow-x-auto px-4 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="Project thumbnails">

@@ -12,7 +12,7 @@ import type { PublicSiteConfig } from "@/lib/public-site-config";
 import { ArrowUpRight, Github, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import remarkGfmSafe from "@/lib/remark-gfm-safe";
 import { ProjectGallery } from "@/components/public/project-gallery";
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
@@ -45,7 +45,7 @@ export function ProjectCaseStudy({ project, site }: { project: PublicProject; si
   return (
     <article className="project-case-study overflow-hidden">
       <section className="relative pb-12 pt-12 sm:pt-16 lg:pb-16 lg:pt-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,color-mix(in_oklch,var(--primary)_16%,transparent),transparent_32rem)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(107,38,217,0.16),transparent_32rem)]" />
         <Container className="relative grid items-center gap-10 lg:max-w-[1320px] lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
           <Reveal>
             <Badge>{project.eyebrow || "Featured project"}</Badge>
@@ -78,7 +78,7 @@ export function ProjectCaseStudy({ project, site }: { project: PublicProject; si
 
       <OptionalItems items={project.capabilities} label="What was built" heading="What was built" className="py-14 md:py-20" />
 
-      {populated(project.caseStudyContent) && <section className="pb-16 md:pb-20"><Container><div className="mx-auto max-w-[760px]"><h2 className="font-display text-3xl font-black text-[color:var(--text-strong)]">Inside the build</h2><div className="case-study-prose mt-7"><ReactMarkdown remarkPlugins={[remarkGfm]}>{project.caseStudyContent!}</ReactMarkdown></div></div></Container></section>}
+      {populated(project.caseStudyContent) && <section className="pb-16 md:pb-20"><Container><div className="mx-auto max-w-[760px]"><h2 className="font-display text-3xl font-black text-[color:var(--text-strong)]">Inside the build</h2><div className="case-study-prose mt-7"><ReactMarkdown remarkPlugins={[remarkGfmSafe]}>{project.caseStudyContent!}</ReactMarkdown></div></div></Container></section>}
 
       <section className="pb-14 md:pb-20"><Container><div className="relative overflow-hidden rounded-[24px] border border-[color:var(--border-subtle)] bg-[color:var(--surface)] p-7 sm:p-10"><div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_right,color-mix(in_oklch,var(--primary)_18%,transparent),transparent_70%)]" /><div className="relative flex flex-col items-center gap-7 text-center"><div><p className="text-xs font-bold uppercase tracking-[0.1em] text-[color:var(--primary)]">{project.ctaEyebrow || site.finalCta.eyebrow}</p><h2 className="mt-3 max-w-[22ch] font-display text-[clamp(1.9rem,4vw,3.4rem)] font-black leading-tight text-[color:var(--text-strong)]">{project.ctaTitle || site.finalCta.title}</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-[color:var(--text-muted)]">{project.ctaDescription || site.finalCta.description}</p></div><div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">{project.ctaPrimaryUrl ? <Button asChild size="lg"><TrackedAnchor siteSlug={site.slug} eventType="cta_click" eventPage={path} eventSource="project_footer_primary" href={project.ctaPrimaryUrl}>{project.ctaPrimaryLabel || site.finalCta.primary}</TrackedAnchor></Button> : <Button asChild size="lg"><TrackedLink siteSlug={site.slug} eventType="cta_click" eventPage={path} eventSource="project_footer_primary" href="/start-project">{project.ctaPrimaryLabel || site.finalCta.primary}</TrackedLink></Button>}<Button asChild size="lg" variant="secondary"><TrackedAnchor siteSlug={site.slug} eventType="whatsapp_click" eventPage={path} eventSource="project_footer_secondary" href={project.ctaSecondaryUrl || site.contact.whatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> {project.ctaSecondaryLabel || site.finalCta.secondary}</TrackedAnchor></Button></div></div></div></Container></section>
     </article>

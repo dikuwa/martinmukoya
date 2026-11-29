@@ -47,6 +47,8 @@
   --text-faint: #9589b4;
   --primary: #6b26d9;
   --primary-light: #8852e0;
+  --primary-soft: rgba(107, 38, 217, 0.12);
+  --primary-soft-hover: rgba(107, 38, 217, 0.18);
   --accent: #8852e0;
   --accent-light: #b68dff;
   --radius: 1rem;
@@ -65,6 +67,18 @@
   --destructive-foreground: #ffffff;
   --input: #241a3f;
   --ring: #6b26d9;
+  --theme-toggle-background: #1a1033;
+  --theme-toggle-border: #3f2a64;
+  --theme-toggle-foreground: #ffffff;
+  --theme-toggle-hover: #271a48;
+  --skeleton-base: #1d133e;
+  --skeleton-highlight: #2a1e48;
+  --skeleton-halo: rgba(182, 141, 255, 0.12);
+  --selection-surface: rgba(182, 141, 255, 0.14);
+  --selection-border: #b68dff;
+  --selection-foreground: #f0e9fb;
+  --selection-icon-background: #8852e0;
+  --selection-icon-foreground: #ffffff;
   --chart-1: #6b26d9;
   --chart-2: #8852e0;
   --chart-3: #9589b4;
@@ -127,6 +141,8 @@
   --text-faint: #9183a2;
   --primary: #6b26d9;
   --primary-light: #8852e0;
+  --primary-soft: rgba(107, 38, 217, 0.12);
+  --primary-soft-hover: rgba(107, 38, 217, 0.18);
   --accent: #8852e0;
   --accent-light: #b68dff;
   --foreground: #15082b;
@@ -144,6 +160,18 @@
   --destructive-foreground: #ffffff;
   --input: #f7f3ff;
   --ring: #6b26d9;
+  --theme-toggle-background: #f7f3ff;
+  --theme-toggle-border: #e6d8ff;
+  --theme-toggle-foreground: #6b26d9;
+  --theme-toggle-hover: #ece1ff;
+  --skeleton-base: #f5f0ff;
+  --skeleton-highlight: #fcfaff;
+  --skeleton-halo: rgba(107, 38, 217, 0.08);
+  --selection-surface: #f0e9fb;
+  --selection-border: #6b26d9;
+  --selection-foreground: #551fad;
+  --selection-icon-background: #6b26d9;
+  --selection-icon-foreground: #ffffff;
   --chart-1: #6b26d9;
   --chart-2: #8852e0;
   --chart-3: #6f5f8a;
@@ -504,6 +532,67 @@ option:checked {
 
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+.public-mobile-nav {
+  background: var(--background-elevated);
+  padding: 0.5rem;
+  bottom: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+.public-mobile-nav-link:hover,
+.public-mobile-nav-link:focus-visible,
+.public-mobile-nav-link[data-active="true"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.dark .public-mobile-nav-link[data-active="true"] {
+  color: var(--accent-light);
+}
+
+.public-mobile-nav-link[data-start="true"],
+.public-mobile-nav-link[data-start="true"]:hover,
+.public-mobile-nav-link[data-start="true"]:focus-visible {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.public-whatsapp-link {
+  background: var(--primary-soft);
+  border-color: var(--border-subtle);
+  color: var(--primary);
+}
+
+.public-whatsapp-link:hover,
+.public-whatsapp-link:focus-visible {
+  background: var(--primary-soft-hover);
+  border-color: var(--primary);
+}
+
+.theme-switcher {
+  background: var(--theme-toggle-background) !important;
+  border-color: var(--theme-toggle-border) !important;
+  color: var(--theme-toggle-foreground) !important;
+  box-shadow: 0 10px 30px rgba(107, 38, 217, 0.12);
+}
+
+.theme-switcher:hover,
+.theme-switcher:focus-visible {
+  background: var(--theme-toggle-hover) !important;
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+.dark .theme-icon-sun {
+  display: block;
+}
+
+.dark .theme-icon-moon {
+  display: none;
 }
 
 .theme-logo-light {
@@ -1395,9 +1484,9 @@ input[type="date"]::-moz-calendar-picker-indicator {
 .admin-skeleton {
   background: linear-gradient(
     90deg,
-    var(--surface-soft) 25%,
-    var(--border-subtle) 50%,
-    var(--surface-soft) 75%
+    var(--skeleton-base) 25%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 75%
   );
   background-size: 200% 100%;
   animation: admin-shimmer 1.5s ease-in-out infinite;
@@ -1421,9 +1510,9 @@ input[type="date"]::-moz-calendar-picker-indicator {
   overflow: hidden;
   background: linear-gradient(
     100deg,
-    var(--surface-soft) 24%,
-    color-mix(in oklch, var(--primary) 20%, transparent) 50%,
-    var(--surface-soft) 76%
+    var(--skeleton-base) 24%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 76%
   );
   background-size: 240% 100%;
   animation: public-shimmer 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -1433,17 +1522,34 @@ input[type="date"]::-moz-calendar-picker-indicator {
 .public-skeleton-halo {
   background: radial-gradient(
     circle at 32% 28%,
-    color-mix(in oklch, var(--primary) 26%, transparent),
+    var(--skeleton-halo),
     transparent 68%
   );
 }
 
 /* Scoped reduced-motion fallback: a calm, static block instead of a shimmer. */
 @media (prefers-reduced-motion: reduce) {
+  .admin-skeleton,
   .public-skeleton {
     animation: none;
-    background: var(--surface-soft);
+    background: var(--skeleton-base);
   }
+}
+
+.public-choice-card[aria-pressed="true"] {
+  background: var(--selection-surface);
+  border-color: var(--selection-border);
+  color: var(--selection-foreground);
+}
+
+.public-choice-card[aria-pressed="true"] .public-choice-label,
+.public-choice-card[aria-pressed="true"] .public-choice-description {
+  color: var(--selection-foreground);
+}
+
+.public-choice-card[aria-pressed="true"] .public-choice-icon {
+  background: var(--selection-icon-background);
+  color: var(--selection-icon-foreground);
 }
 
 /* Lightweight content-aware loader entrance — pure CSS, staggered via

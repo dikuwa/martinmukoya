@@ -80,7 +80,7 @@ export function TimelineSelector({
             onClick={() => handleSelect(option)}
             disabled={disabled}
             className={cn(
-              "group flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-200",
+              "public-choice-card group flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-200",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]/40 focus-visible:ring-offset-2",
               isSelected
                 ? "border-[color:var(--primary)] bg-[color:var(--primary)]/10 shadow-[0_0_0_1px_var(--primary-alpha)]"
@@ -91,7 +91,7 @@ export function TimelineSelector({
             aria-label={`Select timeline: ${option.label}`}
           >
             {/* Icon */}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color:var(--surface-soft)] text-[color:var(--primary)]">
+            <span aria-hidden="true" className="public-choice-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color:var(--surface-soft)] text-[color:var(--primary)]">
               <option.icon size={18} />
             </span>
 
@@ -99,7 +99,7 @@ export function TimelineSelector({
             <span className="grid gap-0.5 min-w-0 flex-1">
               <span
                 className={cn(
-                  "text-sm font-bold transition-colors duration-200",
+                  "public-choice-label text-sm font-bold transition-colors duration-200",
                   isSelected
                     ? "text-[color:var(--primary)]"
                     : "text-[color:var(--text-strong)]"
@@ -107,7 +107,7 @@ export function TimelineSelector({
               >
                 {option.label}
               </span>
-              <span className="text-xs text-[color:var(--text-faint)]">
+              <span className="public-choice-description text-xs text-[color:var(--text-faint)]">
                 {option.description}
               </span>
             </span>
