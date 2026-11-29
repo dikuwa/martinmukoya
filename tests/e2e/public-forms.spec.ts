@@ -164,7 +164,7 @@ for (const { host, slug } of sites) {
       await page.goto("/start-project");
       const form = page.locator("form").filter({ has: page.getByRole("heading", { name: "Choose your services" }) });
       await expect(form).toBeVisible();
-      const service = form.getByRole("button", { name: "Select service: Web Applications" });
+      const service = form.getByRole("button", { name: /^Web Applications/ });
       await expect(service).toBeVisible();
       await service.click();
       const contrastRatio = await service.evaluate((element) => {

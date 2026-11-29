@@ -361,7 +361,7 @@ export function StartProjectWizard({ site }: { site: PublicSiteConfig }) {
                     onClick={() => toggleService(service.id)}
                     aria-pressed={selected}
                     className={cn(
-                      "group relative flex min-h-[170px] flex-col rounded-[22px] border p-6 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]/35 focus-visible:ring-offset-2",
+                      "public-choice-card group relative flex min-h-[170px] flex-col rounded-[22px] border p-6 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]/35 focus-visible:ring-offset-2",
                       selected
                         ? "border-[color:var(--primary)] bg-[color:var(--primary)]/10"
                         : "border-[color:var(--border-subtle)] bg-[color:var(--surface)] hover:border-[color:var(--primary)]/35 hover:bg-[color:var(--surface-soft)]"
@@ -369,10 +369,10 @@ export function StartProjectWizard({ site }: { site: PublicSiteConfig }) {
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex min-w-0 items-center gap-4">
-                        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[color:var(--border-subtle)] bg-[color:var(--surface-soft)] text-[color:var(--primary)]">
+                        <span className="public-choice-icon grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[color:var(--border-subtle)] bg-[color:var(--surface-soft)] text-[color:var(--primary)]">
                           <Icon size={20} aria-hidden="true" />
                         </span>
-                        <h3 className="min-w-0 text-balance font-display text-[clamp(1.12rem,1.02rem+0.45vw,1.35rem)] font-semibold leading-tight tracking-[-0.015em] text-[color:var(--text-strong)]">
+                        <h3 className="public-choice-label min-w-0 text-balance font-display text-[clamp(1.12rem,1.02rem+0.45vw,1.35rem)] font-semibold leading-tight tracking-[-0.015em] text-[color:var(--text-strong)]">
                           {service.id === "ai-automations" ? "AI Automations" : service.title}
                         </h3>
                       </div>
@@ -387,7 +387,7 @@ export function StartProjectWizard({ site }: { site: PublicSiteConfig }) {
                         {selected ? <Check size={17} /> : null}
                       </span>
                     </div>
-                    <p className="mt-5 text-sm leading-6 text-[color:var(--text-muted)]">
+                    <p className="public-choice-description mt-5 text-sm leading-6 text-[color:var(--text-muted)]">
                       {service.summary}
                     </p>
                   </button>
