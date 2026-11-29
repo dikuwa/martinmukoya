@@ -1,6 +1,6 @@
 import React from "react";
 import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import remarkGfmSafe from "@/lib/remark-gfm-safe";
 import { remarkUnderline } from "@/lib/remark-underline";
 import { CodeBlock } from "@/components/ui/code-block";
 
@@ -12,7 +12,7 @@ interface MarkdownRendererProps {
 export function MarkdownRenderer({ content, isUser }: MarkdownRendererProps) {
   return (
     <ReactMarkdown
-      remarkPlugins={[remarkGfm, remarkUnderline]}
+      remarkPlugins={[remarkGfmSafe, remarkUnderline]}
       components={{
         p: ({ children }) => (
           <p className={`mb-1.5 last:mb-0 leading-6 ${isUser ? "text-[color:var(--text-strong)]" : "text-[color:var(--text-muted)]"}`}>

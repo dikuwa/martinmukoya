@@ -57,6 +57,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const stagingDiagnostic = process.env.PREVIEW_DATABASE_ISOLATED === "true";
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -94,6 +95,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${interTight.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        {stagingDiagnostic ? (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(()=>{const d=document.documentElement;d.dataset.runtimeDiagnostic="armed";const show=(kind)=>{d.dataset.runtimeDiagnostic=kind;const n=document.createElement("div");n.textContent="Staging compatibility diagnostic: "+kind+". Capture Safari Web Inspector output.";n.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;padding:12px 14px;border:1px solid #f59e0b;border-radius:8px;background:#1a1033;color:#fff;font:600 13px/1.4 system-ui,sans-serif";document.body.appendChild(n)};addEventListener("error",()=>show("script-error"),true);addEventListener("unhandledrejection",()=>show("runtime-rejection"),true);addEventListener("load",()=>setTimeout(()=>{if(d.dataset.runtimeHydrated!=="true")show("hydration-timeout")},5000),{once:true})})()`,
+            }}
+          />
+        ) : null}
         <ThemeProvider>
           <QueryProvider>
             <PostHogProvider>

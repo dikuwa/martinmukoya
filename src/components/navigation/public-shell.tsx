@@ -37,6 +37,10 @@ export function PublicShell({ children, site }: { children: React.ReactNode; sit
   const pathname = usePathname();
 
   useEffect(() => {
+    if (document.documentElement.dataset.runtimeDiagnostic === "armed") {
+      document.documentElement.dataset.runtimeHydrated = "true";
+    }
+
     const eventType = pathname.startsWith("/blog/")
       ? "blog_view"
       : pathname.startsWith("/projects/")
