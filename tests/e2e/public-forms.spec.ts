@@ -162,7 +162,9 @@ for (const { host, slug } of sites) {
 
     test("selected public choices retain readable contrast", async ({ page }) => {
       await page.goto("/start-project");
+      await expect(page.getByRole("heading", { name: "Choose your services" })).toBeVisible();
       const service = page.getByRole("button", { name: "Select service: Web Applications" });
+      await expect(service).toBeVisible();
       await service.click();
       const contrastRatio = await service.evaluate((element) => {
         const parse = (value: string) => {
