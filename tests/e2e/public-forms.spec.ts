@@ -189,6 +189,18 @@ for (const { host, slug } of sites) {
       expect(contrastRatio).toBeGreaterThanOrEqual(3);
     });
 
+    test("project images resolve to successful responses", async ({ page }) => {
+      const failedImages: string[] = [];
+      page.on("response", (response) => {
+        if (response.request().resourceType() === "image" && response.status() >= 400) {
+          failedImages.push(`${response.status()} ${response.url()}`);
+        }
+      });
+      await page.goto("/projects");
+      await page.waitForLoadState("load");
+      expect(failedImages).toEqual([]);
+    });
+
     test("project requires a timeline, sends a site-specific POST, and restarts at step one", async ({ page }) => {
       const submissions: unknown[] = [];
       await page.route("**/api/leads", async (route) => {
