@@ -45,7 +45,7 @@ export function ProjectCaseStudy({ project, site }: { project: PublicProject; si
   return (
     <article className="project-case-study overflow-hidden">
       <section className="relative pb-12 pt-12 sm:pt-16 lg:pb-16 lg:pt-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,color-mix(in_oklch,var(--primary)_16%,transparent),transparent_32rem)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(107,38,217,0.16),transparent_32rem)]" />
         <Container className="relative grid items-center gap-10 lg:max-w-[1320px] lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
           <Reveal>
             <Badge>{project.eyebrow || "Featured project"}</Badge>

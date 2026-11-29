@@ -79,7 +79,15 @@ for (const { host, slug } of sites) {
 
     test("mobile navigation keeps active labels visible and switches themes", async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
+      const failedImages: string[] = [];
+      page.on("response", (response) => {
+        if (response.request().resourceType() === "image" && response.status() >= 400) {
+          failedImages.push(`${response.status()} ${response.url()}`);
+        }
+      });
       await page.goto("/");
+      await page.waitForLoadState("load");
+      expect(failedImages).toEqual([]);
 
       const mobileNav = page.locator(".public-mobile-nav");
       await expect(mobileNav).toBeVisible();
@@ -150,6 +158,32 @@ for (const { host, slug } of sites) {
       await toggle.click();
       await expect(page.locator("html")).toHaveClass(/light/);
       await expect(toggle.locator(".theme-icon-moon")).toBeVisible();
+    });
+
+    test("selected public choices retain readable contrast", async ({ page }) => {
+      await page.goto("/start-project");
+      const service = page.getByRole("button", { name: "Select service: Web Applications" });
+      await service.click();
+      const contrastRatio = await service.evaluate((element) => {
+        const parse = (value: string) => {
+          const match = value.match(/rgba?\(([^)]+)\)/);
+          if (!match) return null;
+          const values = match[1].split(",").map(Number);
+          return { r: values[0], g: values[1], b: values[2], a: values[3] ?? 1 };
+        };
+        const luminance = (color: { r: number; g: number; b: number }) =>
+          [color.r, color.g, color.b].map((channel) => channel / 255).map((channel) =>
+            channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+          ).reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+        const style = getComputedStyle(element);
+        const foreground = parse(style.color);
+        const background = parse(style.backgroundColor);
+        if (!foreground || !background) return 0;
+        const ratio = (Math.max(luminance(foreground), luminance(background)) + 0.05) /
+          (Math.min(luminance(foreground), luminance(background)) + 0.05);
+        return ratio;
+      });
+      expect(contrastRatio).toBeGreaterThanOrEqual(3);
     });
 
     test("project requires a timeline, sends a site-specific POST, and restarts at step one", async ({ page }) => {

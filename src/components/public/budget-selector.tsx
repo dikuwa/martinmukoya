@@ -58,7 +58,7 @@ export function BudgetSelector({ selected, onSelect, disabled }: BudgetSelectorP
             onClick={() => handleSelect(option)}
             disabled={disabled}
             className={cn(
-              "group flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-200",
+              "public-choice-card group flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-200",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]/40 focus-visible:ring-offset-2",
               isSelected
                 ? "border-[color:var(--primary)] bg-[color:var(--primary)]/10 shadow-[0_0_0_1px_var(--primary-alpha)]"
@@ -86,7 +86,7 @@ export function BudgetSelector({ selected, onSelect, disabled }: BudgetSelectorP
             <span className="grid gap-0.5 min-w-0">
               <span
                 className={cn(
-                  "text-sm font-bold transition-colors duration-200",
+                  "public-choice-label text-sm font-bold transition-colors duration-200",
                   isSelected
                     ? "text-[color:var(--primary)]"
                     : "text-[color:var(--text-strong)]"
@@ -94,7 +94,7 @@ export function BudgetSelector({ selected, onSelect, disabled }: BudgetSelectorP
               >
                 {option.label}
               </span>
-              <span className="text-xs text-[color:var(--text-faint)]">
+              <span className="public-choice-description text-xs text-[color:var(--text-faint)]">
                 {option.description}
               </span>
             </span>

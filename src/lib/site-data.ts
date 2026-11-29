@@ -216,7 +216,7 @@ export const blogPosts = [
       "Useful automation removes repeated work. Noisy automation simply adds another place to check.",
     category: "AI automation",
     tags: ["Automation", "Operations", "Workflow"],
-    coverImage: "/assets/backgrounds/webP/brand-04.webp",
+    coverImage: "/assets/backgrounds/webP/map-01.webp",
     publishedAt: "2026-04-12",
     content: [
       "Automation is popular because it promises speed and consistency.",
@@ -231,7 +231,7 @@ export const blogPosts = [
       "How strong answers reduce repeated questions and improve buyer confidence.",
     category: "Content",
     tags: ["Content", "Customer experience", "Conversion"],
-    coverImage: "/assets/backgrounds/webP/brand-05.webp",
+    coverImage: "/assets/backgrounds/webP/map-02.webp",
     publishedAt: "2026-04-09",
     content: [
       "FAQs are often treated as a minor page at the bottom of a website.",
@@ -246,7 +246,7 @@ export const blogPosts = [
       "A practical lead pipeline that keeps follow-up visible without becoming a full CRM.",
     category: "Operations",
     tags: ["Leads", "Operations", "Workflow"],
-    coverImage: "/assets/backgrounds/webP/brand-06.webp",
+    coverImage: "/assets/backgrounds/webP/map-03.webp",
     publishedAt: "2026-04-05",
     content: [
       "Small businesses often track leads in chat threads, spreadsheets, or memory.",
