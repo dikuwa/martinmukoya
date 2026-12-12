@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isFinanceHostingerStaging, resolveFinanceStagingSiteSlug } from "@/lib/hostinger-finance-staging";
 
 export const PRIMARY_SITE_SLUG = "martin-mukoya";
 export const FLEXTECH_SITE_SLUG = "flextech-media";
@@ -43,6 +44,8 @@ export function getSiteBaseUrl(siteSlug?: string | null) {
 }
 
 export function detectSlugFromHost(host: string | null): string {
+  const stagingSiteSlug = resolveFinanceStagingSiteSlug(host);
+  if (stagingSiteSlug) return stagingSiteSlug;
   const h = host?.split(":")[0]?.toLowerCase() ?? "";
   if (h.includes(FLEXTECH_SITE_SLUG)) return FLEXTECH_SITE_SLUG;
   if (h.includes("localhost") || h.includes("127.0.0.1")) return PRIMARY_SITE_SLUG;
@@ -76,7 +79,7 @@ export function withCanonical(
       ...(metadata.openGraph ?? {}),
       url: canonical
     },
-    robots: options.noindex ? noIndexRobots : metadata.robots ?? indexRobots
+    robots: options.noindex || isFinanceHostingerStaging() ? noIndexRobots : metadata.robots ?? indexRobots
   };
 }
 

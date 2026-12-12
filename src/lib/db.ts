@@ -1,7 +1,8 @@
 import { PrismaClient } from "@/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
-import { assertPreviewDatabaseIsolation } from "@/lib/database-isolation";
+import { assertFinanceHostingerDatabaseIsolation, assertPreviewDatabaseIsolation } from "@/lib/database-isolation";
+import { isFinanceHostingerStaging } from "@/lib/hostinger-finance-staging";
 
 const globalForPrisma = globalThis as unknown as { pgPool?: Pool; prisma?: PrismaClient };
 
@@ -25,6 +26,12 @@ function getPgPool() {
     // Pool.connect, so guarding connects covers Prisma reads and writes.
     pool.connect = new Proxy(pool.connect, {
       apply(target, thisArg, args) {
+        assertFinanceHostingerDatabaseIsolation({
+          staging: isFinanceHostingerStaging(),
+          databaseUrl: configuredUrl,
+          expectedHost: process.env.HOSTINGER_FINANCE_NEON_HOST,
+          expectedDatabase: process.env.HOSTINGER_FINANCE_NEON_DATABASE,
+        });
         assertPreviewDatabaseIsolation({
           vercelEnv: process.env.VERCEL_ENV,
           databaseUrl: configuredUrl,

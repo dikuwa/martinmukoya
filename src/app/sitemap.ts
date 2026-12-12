@@ -6,6 +6,8 @@ import { canonicalUrl, detectSlugFromHost } from "@/lib/seo";
 const publicRoutes = ["/", "/projects", "/services", "/about", "/blog", "/contact", "/faq", "/start-project"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (process.env.HOSTINGER_FINANCE_STAGING === "true") return [];
+
   const headerStore = await headers();
   const host = headerStore.get("x-forwarded-host") ?? headerStore.get("host");
   const siteSlug = detectSlugFromHost(host);

@@ -1,5 +1,7 @@
 import { db } from "@/lib/db";
 import { headers } from "next/headers";
+import { isFinanceHostingerStaging, resolveFinanceStagingSiteSlug } from "@/lib/hostinger-finance-staging";
+import { notFound } from "next/navigation";
 
 export const DEFAULT_SITE_SLUG = "martin-mukoya";
 export const FLEXTECH_SITE_SLUG = "flextech-media";
@@ -33,8 +35,15 @@ export async function getDefaultSite() {
 
 export async function getCurrentSite() {
   const headerStore = await headers();
+  if (isFinanceHostingerStaging()) {
+    // A provider alias must preserve the actual request host in staging.
+    const stagingSiteSlug = resolveFinanceStagingSiteSlug(headerStore.get("host"));
+    if (!stagingSiteSlug) notFound();
+    const site = await getSiteBySlug(stagingSiteSlug);
+    if (!site) notFound();
+    return site;
+  }
   const host = normalizeHost(headerStore.get("x-forwarded-host") ?? headerStore.get("host"));
-
   if (!host) return getDefaultSite();
 
   const site = await db.site.findFirst({

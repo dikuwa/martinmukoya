@@ -1,8 +1,10 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { db } from "@/lib/db";
+import { getFinanceStagingAuthConfig } from "@/lib/hostinger-finance-staging";
 
-const trustedOrigins = Array.from(
+const stagingAuth = getFinanceStagingAuthConfig(process.env.BETTER_AUTH_URL, process.env.NEXT_PUBLIC_APP_URL);
+const trustedOrigins = stagingAuth?.trustedOrigins ?? Array.from(
   new Set(
     [
       process.env.BETTER_AUTH_URL,
@@ -24,6 +26,7 @@ const trustedOrigins = Array.from(
 );
 
 export const auth = betterAuth({
+  ...(stagingAuth ? { baseURL: stagingAuth.baseURL } : {}),
   trustedOrigins,
   database: prismaAdapter(db, {
     provider: "postgresql"

@@ -51,8 +51,8 @@ export const metadata: Metadata = {
     canonical: "/"
   },
   robots: {
-    index: true,
-    follow: true
+    index: process.env.HOSTINGER_FINANCE_STAGING !== "true",
+    follow: process.env.HOSTINGER_FINANCE_STAGING !== "true"
   }
 };
 
