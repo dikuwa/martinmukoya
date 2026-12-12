@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import nextConfig from "../next.config";
 import { NextRequest } from "next/server";
-import middleware from "../middleware";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
+import { proxy, config as stagingProxyConfig } from "../src/proxy";
 import { getFinanceStagingAuthConfig, getFinanceStagingTrustedOrigins, resolveFinanceStagingSiteSlug } from "../src/lib/hostinger-finance-staging";
 import { assertFinanceHostingerDatabaseIsolation } from "../src/lib/database-isolation";
 
@@ -88,21 +89,28 @@ test("only the exact Hostinger staging branch disables Vercel Git deploys", () =
   }
 });
 
-test("staging middleware rejects unknown and unconfigured API hosts before auth bypass", async () => {
+test("mounted staging proxy matcher covers page, metadata and API routes", () => {
+  for (const url of ["/", "/robots.txt", "/sitemap.xml", "/admin", "/api/auth/get-session", "/api/admin/documents/probe/pdf", "/api/admin/business-documents/probe/pdf"]) {
+    assert.equal(unstable_doesMiddlewareMatch({ config: stagingProxyConfig, nextConfig: {}, url }), true, url);
+  }
+  assert.equal(unstable_doesMiddlewareMatch({ config: stagingProxyConfig, nextConfig: {}, url: "/_next/static/app.js" }), false);
+});
+
+test("staging proxy rejects unknown and unconfigured API hosts, and is inert in production", async () => {
   const api = (host: string) => new NextRequest(`https://${host}/api/auth/get-session`, { headers: { host } });
   await withStage({ [stage]: "true", [martin]: martinHost, [flextech]: undefined }, async () => {
-    const missing = await middleware(api(flexHost));
+    const missing = await proxy(api(flexHost));
     assert.equal(missing.status, 404);
     assert.equal(missing.headers.get("X-Robots-Tag"), "noindex, nofollow");
     assert.equal(missing.headers.get("Cache-Control"), "private, no-store");
-    assert.equal((await middleware(api(martinHost))).headers.get("x-middleware-next"), "1");
+    assert.equal((await proxy(api(martinHost))).headers.get("x-middleware-next"), "1");
   });
   await withStage({ [stage]: "true", [martin]: martinHost, [flextech]: flexHost }, async () => {
-    assert.equal((await middleware(api(flexHost))).headers.get("x-middleware-next"), "1");
-    assert.equal((await middleware(api("unmapped.hostingersite.com"))).status, 404);
+    assert.equal((await proxy(api(flexHost))).headers.get("x-middleware-next"), "1");
+    assert.equal((await proxy(api("unmapped.hostingersite.com"))).status, 404);
   });
   await withStage({ [stage]: undefined }, async () => {
-    assert.equal((await middleware(api("unmapped.hostingersite.com"))).headers.get("x-middleware-next"), "1");
+    assert.equal((await proxy(api("unmapped.hostingersite.com"))).headers.get("x-middleware-next"), "1");
   });
 });
 

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { isFinanceHostingerStaging, resolveFinanceStagingSiteSlug } from "@/lib/hostinger-finance-staging";
 
 const publicPaths = [
   "/",
@@ -19,13 +18,6 @@ const publicPaths = [
 ];
 
 export default async function middleware(req: NextRequest) {
-  if (isFinanceHostingerStaging() && !resolveFinanceStagingSiteSlug(req.headers.get("host"))) {
-    return new NextResponse(null, {
-      status: 404,
-      headers: { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "private, no-store" }
-    });
-  }
-
   const { pathname } = req.nextUrl;
 
   if (pathname.startsWith("/api/auth")) {
